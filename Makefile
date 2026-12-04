@@ -1,7 +1,10 @@
 .DEFAULT_GOAL := check
-.PHONY: check setup browser-install appraisals lint trunk-fmt trunk-check test test-rspec test-polyrun package pray-install pray-verify audit
+.PHONY: check setup browser-install appraisals lint trunk-fmt trunk-check test test-rspec test-polyrun package release pray-install pray-verify audit
 
 check: lint test package
+
+release:
+	ruby usr/bin/release.rb
 
 setup:
 	bundle install
