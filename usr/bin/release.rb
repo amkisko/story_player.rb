@@ -41,6 +41,11 @@ Dir.chdir(root_dir) do
   # Appraisal gemfiles pin distinct MRI lines; install only the one for this interpreter.
   # The CI matrix covers the other Rubies before cut.
   execute_command("BUNDLE_GEMFILE=#{gemfile_path} bundle install")
+  ReleaseVersionCheck.require_path_gem_lock_versions!(
+    version: version,
+    package_name: "story_player",
+    lockfiles: APPRAISAL_GEMFILES.map { |name| "gemfiles/#{name}.gemfile.lock" } + ["Gemfile.lock"]
+  )
   execute_command("make browser-install")
   execute_command("bundle exec rubocop -a 2>&1 | tee tmp/rubocop.log")
   execute_command("#{ruby} usr/scripts/check-package.rb 2>&1 | tee tmp/package.log")

@@ -96,6 +96,18 @@ module ReleaseVersionCheck
           "(non-empty body before the next ## heading)#{NC}"
   end
 
+  # Frozen CI installs fail when a path gemspec version drifts ahead of appraisal locks.
+  def require_path_gem_lock_versions!(version:, package_name:, lockfiles:)
+    needle = "#{package_name} (#{version})"
+    stale = Array(lockfiles).select do |path|
+      !File.file?(path) || !File.read(path).include?(needle)
+    end
+    return if stale.empty?
+
+    abort "#{RED}release requires path gem #{needle} in: #{stale.join(", ")}. " \
+          "Run bundle install for each appraisal Ruby and commit the lockfiles.#{NC}"
+  end
+
   def changelog_includes_version?(version, path: "CHANGELOG.md")
     return false unless File.file?(path)
 
