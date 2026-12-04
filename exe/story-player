@@ -1,0 +1,67 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "story_player"
+require "rbconfig"
+
+usage = <<~USAGE
+  Usage
+    story-player live|record|run TITLE -- COMMAND [ARGUMENTS…]
+    story-player play [TITLE]
+    story-player playlist FILE
+    story-player history [TITLE]
+USAGE
+
+def open_story_page(page)
+  case RbConfig::CONFIG.fetch("host_os")
+  when /darwin/ then exec("open", page)
+  when /mswin|mingw/ then exec("explorer", page)
+  else exec("xdg-open", page)
+  end
+end
+
+command, title = ARGV.shift(2)
+case command
+when "live", "record", "run"
+  abort usage unless title && ARGV.shift == "--" && !ARGV.empty?
+
+  mode = command unless command == "run"
+  environment = {"DEMO_STAGE_MODE" => mode, "DEMO_STAGE_TITLE" => title}
+  environment["HEADFUL"] = "1" if command == "live"
+  executable, *arguments = ARGV
+  begin
+    exec(environment, [executable, executable], *arguments)
+  rescue Errno::ENOENT
+    warn "Command not found: #{executable}"
+    exit 127
+  rescue SystemCallError
+    warn "Could not start command: #{executable}"
+    exit 126
+  end
+when "playlist"
+  abort usage unless title && ARGV.empty?
+
+  begin
+    exit StoryPlayer::Playlist.load(title).run
+  rescue StoryPlayer::Error => error
+    abort error.message
+  end
+when "play", "history"
+  abort usage unless ARGV.empty?
+
+  root = ENV.fetch("DEMO_STAGE_RECORDINGS", "tmp/demo-stage/recordings")
+  begin
+    page = if command == "history"
+      StoryPlayer::History.write(root, title:)
+    else
+      File.expand_path("index.html", StoryPlayer::Recording.latest(root, title:))
+    end
+  rescue StoryPlayer::Error => error
+    abort error.message
+  end
+  open_story_page(page)
+when nil, "-h", "--help"
+  puts usage
+else
+  abort usage
+end

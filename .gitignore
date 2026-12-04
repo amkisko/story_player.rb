@@ -1,0 +1,25 @@
+/.bundle/
+/.polyrun/
+/.pray/
+/coverage/
+/gemfiles/.bundle/
+/gemfiles/vendor/
+/node_modules/
+/pkg/
+/polyrun_timing*.json
+/spec/spec_paths.txt
+/tmp/
+/vendor/bundle/
+/*.gem
+.DS_Store
+
+# Trunk (generated; config lives in .trunk/)
+.trunk/out
+.trunk/logs
+.trunk/actions
+.trunk/notifications
+.trunk/tools
+.trunk/plugins
+.trunk/user_trunk.yaml
+.trunk/user.yaml
+.trunk/tmp

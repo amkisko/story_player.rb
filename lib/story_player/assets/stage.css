@@ -1,0 +1,63 @@
+:host {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+  color-scheme: light dark;
+  font: 13px/1.35 system-ui, sans-serif;
+  --paper: light-dark(#f8fafc, #181c24);
+  --ink: light-dark(#161b23, #f1f5f9);
+  --line: light-dark(#64748b, #94a3b8);
+  --control: light-dark(#e2e8f0, #323a46);
+  --active: light-dark(#c6d4e4, #455366);
+  --focus: light-dark(#0059ae, #8ad1ff);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.pane, .reopen {
+  position: fixed;
+  inset-inline: 8px;
+  bottom: 8px;
+  max-width: 42rem;
+  margin-inline: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 4px 20px #0003;
+  pointer-events: auto;
+}
+.pane { padding: 6px 8px; max-height: 48vh; overflow: auto; }
+.heading, .controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.position { display: block; }
+progress { display: block; width: 100%; height: 7px; margin: 5px 0; accent-color: var(--focus); }
+[role="status"] { margin: 4px 0 6px; }
+button, select {
+  border: 0;
+  border-radius: 5px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 3px 8px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover:not(:disabled), select:hover:not(:disabled), button:active:not(:disabled) { background: var(--active); }
+button:disabled, select:disabled { opacity: .54; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.reopen { width: max-content; padding-inline: 16px; }
+
+.review { display: grid; gap: 6px; }
+.outcome {
+  width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+.outcome[data-outcome="passed"] { color: light-dark(#126237, #8de4ab); }
+.outcome[data-outcome="failed"] { color: light-dark(#a91e2d, #ffb0b8); }
+.playlist { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 6px; }
+.playlist select { max-width: 100%; }

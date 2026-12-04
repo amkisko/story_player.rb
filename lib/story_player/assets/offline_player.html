@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Player</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: Canvas; color: CanvasText;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    .stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 16px 16px 88px;
+    }
+    .stage img {
+      max-width: 100%; max-height: calc(100vh - 120px);
+      border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #000;
+    }
+    .pane {
+      position: fixed; left: 12px; right: 12px; bottom: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px; border-radius: 10px;
+      background: light-dark(#e2e8f0, #14181c);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    [hidden] { display: none !important; }
+    .progress {
+      height: 6px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden;
+    }
+    .progress > i { display: block; height: 100%; width: 0%; background: #7dd3fc; }
+    .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meta { flex: 1 1 150px; overflow-wrap: anywhere; font-size: 12px; line-height: 1.3; }
+    button, select {
+      border: 0; border-radius: 6px; background: rgba(255,255,255,0.12); color: inherit;
+      min-width: 32px; height: 32px; padding: 0 8px; cursor: pointer;
+    }
+    button:hover, select:hover { background: rgba(255,255,255,0.2); }
+    button:focus-visible, select:focus-visible { outline: 2px solid Highlight; }
+    .fab {
+      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+      border: 0; border-radius: 999px; background: light-dark(#e2e8f0, #14181c); color: #f4f6f8;
+      height: 36px; padding: 0 14px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage"><img id="frame" alt="Demo frame"></div>
+  <div class="pane" id="pane">
+    <div class="progress" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
+    <div class="row">
+      <strong id="outcome" hidden></strong>
+      <button type="button" data-act="back" aria-label="Backward">⏮</button>
+      <button type="button" data-act="play" aria-label="Play">▶</button>
+      <button type="button" data-act="pause" aria-label="Pause">⏸</button>
+      <button type="button" data-act="stop" aria-label="Stop">⏹</button>
+      <button type="button" data-act="forward" aria-label="Forward">⏭</button>
+      <select id="seek" aria-label="Go to a frame"></select>
+      <select id="speed" aria-label="Speed">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+      <div class="meta" id="meta"></div>
+      <button type="button" data-act="hide" aria-label="Hide controls">Hide</button>
+    </div>
+  </div>
+  <button type="button" class="fab" id="fab" aria-label="Show controls" hidden>Demo</button>
+  <script>
+    const manifest = __DEMO_MANIFEST__;
+    const frames = manifest.frames || [];
+    const outcome = document.getElementById("outcome");
+    if (manifest.outcome) {
+      outcome.textContent = manifest.outcome[0].toUpperCase() + manifest.outcome.slice(1);
+      outcome.hidden = false;
+    }
+    const img = document.getElementById("frame");
+    const fill = document.getElementById("fill");
+    const bar = document.querySelector(".progress");
+    const meta = document.getElementById("meta");
+    const pane = document.getElementById("pane");
+    const fab = document.getElementById("fab");
+    const seekSelect = document.getElementById("seek");
+    frames.forEach((_, frameIndex) => seekSelect.add(new Option(`Frame ${frameIndex + 1}`, frameIndex)));
+    const speedSelect = document.getElementById("speed");
+    const DELAY_MS = 700;
+    let index = 0;
+    let mode = "paused";
+    let speed = manifest.defaultSpeed || 1;
+    let controlsHidden = false;
+    let timer = null;
+
+    function render() {
+      if (frames.length === 0) {
+        img.hidden = true;
+        pane.querySelector(".progress").hidden = true;
+        for (const control of pane.querySelectorAll("button, select")) control.hidden = true;
+        meta.textContent = `${manifest.chapter || "Story"} · No frames were captured.`;
+        return;
+      }
+
+      const frame = frames[index] || { file: "", label: "empty" };
+      img.src = frame.file;
+      img.alt = frame.label || "Demo frame";
+      const pct = frames.length ? ((index + 1) / frames.length) * 100 : 0;
+      fill.style.width = pct.toFixed(2) + "%";
+      bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+      meta.textContent = `${manifest.chapter || "Demo"} · Frame ${Math.min(index + 1, frames.length)} / ${frames.length} — ${frame.label || ""}`;
+      speedSelect.value = String(speed);
+      seekSelect.value = String(index);
+      const hidden = controlsHidden;
+      pane.hidden = hidden;
+      fab.hidden = !hidden;
+    }
+
+    function setHidden(hidden) {
+      controlsHidden = hidden;
+      render();
+      (hidden ? fab : pane.querySelector('[data-act="hide"]')).focus();
+    }
+
+    function show(i, pause) {
+      index = Math.max(0, Math.min(frames.length - 1, i));
+      if (pause) mode = "paused";
+      render();
+      schedule();
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (mode !== "playing" || frames.length === 0) return;
+      timer = setTimeout(() => {
+        if (index >= frames.length - 1) {
+          mode = "paused";
+          render();
+          return;
+        }
+        index += 1;
+        render();
+        schedule();
+      }, DELAY_MS / Math.max(speed, 0.25));
+    }
+
+    document.getElementById("pane").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.getAttribute("data-act");
+      if (act === "play") { if (index === frames.length - 1) index = 0; mode = "playing"; schedule(); }
+      if (act === "pause") { mode = "paused"; schedule(); }
+      if (act === "stop") { mode = "paused"; show(0, true); }
+      if (act === "back") show(index - 1, true);
+      if (act === "forward") show(index + 1, true);
+      if (act === "hide") setHidden(true);
+      render();
+    });
+
+    speedSelect.addEventListener("change", () => {
+      speed = Number(speedSelect.value) || 1;
+      schedule();
+    });
+    seekSelect.addEventListener("change", () => show(Number(seekSelect.value), true));
+    fab.addEventListener("click", () => setHidden(false));
+
+    window.addEventListener("keydown", (event) => {
+      if (event.target.closest("select, input")) return;
+      if (event.code === "Space" && !event.target.closest("button")) {
+        event.preventDefault();
+        mode = mode === "playing" ? "paused" : "playing";
+        schedule();
+        render();
+      } else if (event.key === "ArrowLeft") show(index - 1, true);
+      else if (event.key === "ArrowRight") show(index + 1, true);
+      else if (event.key === "Escape") setHidden(true);
+      else if (["1","2","3","4","5"].includes(event.key)) {
+        speed = [0.25, 0.5, 1, 1.5, 2][Number(event.key) - 1];
+        schedule();
+        render();
+      }
+    });
+
+    if (manifest.startPaused !== false) mode = "paused";
+    render();
+  </script>
+</body>
+</html>

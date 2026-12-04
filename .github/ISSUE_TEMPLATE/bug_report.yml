@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a problem with playback, annotations, recording, or a test adapter.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a small example and say what you expected and what happened. Use synthetic data in any attached recordings or screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Story Player, Ruby, and (if relevant) Playwright and test runner versions.
+    validations:
+      required: true
