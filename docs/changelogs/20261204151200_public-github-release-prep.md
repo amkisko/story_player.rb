@@ -19,9 +19,8 @@
 
 ## Next
 
-- Unlock or repair 1Password SSH signing, then commit the staged release-prep tree.
-- Refresh `gh` auth (`gh auth refresh -h github.com`), create `amkisko/story_player.rb`, push `main`, tag `0.1.0`, and cut the GitHub Release.
-- Push the gem to RubyGems after the GitHub Release is published.
+- Refresh `gh` auth (`gh auth refresh -h github.com`) and create the `0.1.0` GitHub Release from the existing tag if it is still missing.
+- Deliver `0.1.1` with `make release` after prepare checks pass.
 
 ## Source
 

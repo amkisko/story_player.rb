@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 0.1.1 (2026-12-04)
 
 - Keep playlist review controls inside the player pane on short viewports.
 

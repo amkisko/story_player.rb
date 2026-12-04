@@ -29,7 +29,7 @@
 
 ## Next
 
-- Finish the public GitHub repository, tag `0.1.0`, and push the gem to RubyGems.
+- Confirm the `0.1.0` GitHub Release exists after `gh` auth works; deliver `0.1.1` for the short-viewport playlist review fix.
 - Repeat the load ladder on an idle host before setting a performance gate. Run headed visual review for narrow, keyboard and empty/error surfaces.
 
 ## Source
