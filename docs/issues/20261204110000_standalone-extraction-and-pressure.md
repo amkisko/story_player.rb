@@ -2,12 +2,13 @@
 
 ## Participants
 
-- Requesting operator (display name unavailable).
+- Andrei Makarov (@amkisko)
 
 ## Decisions
 
-- Keep runtime dependencies empty. The standalone Gemfile is for exercising the optional adapters. Keep the existing authorship and non-publishing gemspec until the rights holder approves a license and distribution.
-- Judge correctness before security boundary checks, resource use and code size. Use synthetic page data only. No package or source was published.
+- Keep runtime dependencies empty. The standalone Gemfile is for exercising the optional adapters.
+- Use the MIT license and publish from `amkisko/story_player.rb` after the public repository and `0.1.0` release are cut.
+- Judge correctness before security boundary checks, resource use and code size. Use synthetic page data only.
 
 ## Effects
 
@@ -28,8 +29,8 @@
 
 ## Next
 
-- Review the standalone package and choose license and distribution ownership. Keep the push guard until that decision.
-- Repeat the load ladder on an idle host before setting a performance gate. Run headed visual review for narrow, keyboard and empty/error surfaces before a public release.
+- Finish the public GitHub repository, tag `0.1.0`, and push the gem to RubyGems.
+- Repeat the load ladder on an idle host before setting a performance gate. Run headed visual review for narrow, keyboard and empty/error surfaces.
 
 ## Source
 

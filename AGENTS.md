@@ -13,7 +13,7 @@ To change shared guidance, update `Prayfile` and run `pray install`.
 - Use `make test` for the specs and `make package` to check the installed gem.
 - Use `make pray-install` and `make pray-verify` with the bundled Pray CLI.
 - Use synthetic page data in specs. Keep generated recordings, notes, and test artifacts out of Git.
-- Keep publication disabled until the rights holder approves the license and distribution.
+- Publish from the MIT-licensed GitHub repository `amkisko/story_player.rb` to RubyGems when cutting a release.
 <!-- pray:ae5d334a -->
 
 <!-- pray:9068e4a2 -->

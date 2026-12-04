@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-- Add RuboCop with Standard and class/module length limits of 150 lines.
-- Add Trunk check config and a manual `_trunk_check` workflow.
-- Split live session playback helpers into `StoryPlayer::Playback`.
-- Extract Story Player as a standalone Ruby gem.
-- Add the `story-player` command for live playback, playlists, recording, and history.
+## 0.1.0 (2026-12-04)
+
+- Extract Story Player as a standalone Ruby gem with the `story-player` command for live playback, playlists, recording, and history.
 - Support RSpec, Minitest, Polyrun Quick, and direct Ruby integration.
+- Add interactive playback controls, recovery, annotations, and offline HTML recordings.
 - Add a Ruby 3.2–4.0 test matrix and an installed-package check.
+- Add RuboCop with Standard and class/module length limits of 150 lines.
+- Add Trunk, OpenSSF Scorecard, Dependabot, and community project files for the public repository.

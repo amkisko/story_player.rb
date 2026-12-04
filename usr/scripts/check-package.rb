@@ -28,7 +28,9 @@ Dir.mktmpdir("story-player-package-") do |directory|
 
   spec = Gem::Package.new(path).spec
   abort "Optional adapters became runtime dependencies" unless spec.runtime_dependencies.empty?
-  abort "Gem publication is no longer disabled" unless spec.metadata["allowed_push_host"] == ""
+  abort "Gem push host is not RubyGems" unless spec.metadata["allowed_push_host"] == "https://rubygems.org"
+  abort "Gem license is missing" if spec.license.to_s.empty?
+  abort "Gem homepage is missing" if spec.homepage.to_s.empty?
   gem_home = File.join(directory, "gems")
   env = {"GEM_HOME" => gem_home, "GEM_PATH" => gem_home, "BUNDLE_GEMFILE" => nil, "RUBYOPT" => nil}
   abort "Could not install the package" unless system(env, ruby, "-S", "gem", "install", "--local", "--no-document", path, chdir: directory)

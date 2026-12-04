@@ -1,17 +1,32 @@
-name: Bug report
-description: Report a problem with playback, annotations, recording, or a test adapter.
+name: Bug Report
+description: Report incorrect behavior or a regression.
+labels: [bug, triage]
 body:
-  - type: textarea
-    id: reproduction
+  - type: markdown
     attributes:
-      label: Steps to reproduce
-      description: Include a small example and say what you expected and what happened. Use synthetic data in any attached recordings or screenshots.
+      value: |
+        Thanks for taking the time to report a bug. Use synthetic data in any attached recordings or screenshots.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Expected vs actual behavior.
     validations:
       required: true
   - type: textarea
-    id: environment
+    id: reproduce
     attributes:
-      label: Environment
-      description: Include Story Player, Ruby, and (if relevant) Playwright and test runner versions.
+      label: How to reproduce
+      description: Commands, minimal script, Ruby / Story Player / Playwright versions when relevant.
+      placeholder: |
+        Ruby version:
+        Story Player version:
+        Playwright version:
+        Steps:
     validations:
       required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Logs, CI link, relevant config.

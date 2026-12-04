@@ -1,12 +1,22 @@
 # Story Player
 
+[![Test Status](https://github.com/amkisko/story_player.rb/actions/workflows/test.yml/badge.svg)](https://github.com/amkisko/story_player.rb/actions/workflows/test.yml)
+
 Story Player runs existing browser tests as interactive demos, plays them as a playlist, and keeps recordings for later review. Use the `story_player` gem and the `story-player` command. The gem manages the test and local files in Ruby. The player and notes use browser JavaScript and CSS.
 
 ## Install
 
-Story Player runs without Rails on Ruby 3.2 or newer. Recording, notes, playlists and history use Ruby's standard library. The browser and test-runner adapters are optional. This checkout is not yet published.
+Story Player runs without Rails on Ruby 3.2 or newer. Recording, notes, playlists and history use Ruby's standard library. The browser and test-runner adapters are optional.
 
-Add the checkout to the project's Gemfile and run `bundle install`. Substitute the path to your copy:
+Add the gem to the project's Gemfile and run `bundle install`:
+
+```ruby
+group :development, :test do
+  gem "story_player", require: false
+end
+```
+
+For a local checkout, substitute a path gem:
 
 ```ruby
 group :development, :test do
@@ -172,3 +182,27 @@ Set `PLAYWRIGHT_CLI` to reuse a Playwright executable matching the Ruby client. 
 Run `make pray-install` after changing `Prayfile` or `.agents/project.md` to refresh the shared instructions and community files. Run `make pray-verify` to check the generated files. Both commands use the Pray version in the development bundle.
 
 Run `make audit` to update the Ruby advisory database and check `Gemfile.lock` plus every Appraisal lockfile.
+
+## Links
+
+- [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/amkisko/story_player.rb)
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Andrei Makarov.
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, tests, RuboCop, optional Trunk, and PR conventions. Community participation follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Security
+
+Do not open public issues for security vulnerabilities. See [SECURITY.md](SECURITY.md) for how to report them.
+
+## Sponsors
+
+Sponsored by [Kisko Labs](https://www.kiskolabs.com).
+
+<a href="https://www.kiskolabs.com">
+  <img src="kisko.svg" width="200" alt="Sponsored by Kisko Labs" />
+</a>

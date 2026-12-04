@@ -1,8 +1,14 @@
-## Change
+## Summary
 
-Describe the change and why it is needed. Link the issue if there is one.
+<!-- What changed and why (issue link if any). -->
 
-## Verification
+## Checklist
 
-List the checks you ran, including the Ruby and browser versions when relevant.
-Include only synthetic recordings or screenshots.
+- [ ] `make check` passes (lint, specs, installed-package check).
+- [ ] New or updated behavior has specs when appropriate.
+- [ ] Docs / changelog updated if user-facing behavior changed.
+- [ ] Attached recordings or screenshots use synthetic data only.
+
+## Notes
+
+<!-- Optional: migration, risk, follow-ups. -->

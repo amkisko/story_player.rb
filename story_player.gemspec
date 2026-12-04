@@ -10,18 +10,34 @@ Gem::Specification.new do |spec|
 
   spec.summary = "Interactive test playback and browser annotations"
   spec.description = "Play browser tests as interactive stories, annotate pages, and review recorded runs."
+  spec.homepage = "https://github.com/amkisko/story_player.rb"
+  spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2"
 
   spec.metadata = {
-    "allowed_push_host" => "",
+    "homepage_uri" => spec.homepage,
+    "source_code_uri" => "#{spec.homepage}/tree/main",
+    "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
+    "bug_tracker_uri" => "#{spec.homepage}/issues",
+    "documentation_uri" => "#{spec.homepage}#readme",
+    "allowed_push_host" => "https://rubygems.org",
     "rubygems_mfa_required" => "true"
   }
 
   spec.require_paths = ["lib"]
   spec.bindir = "exe"
   spec.executables = ["story-player"]
-  spec.extra_rdoc_files = %w[README.md CHANGELOG.md docs/host-integration.md]
+  spec.extra_rdoc_files = %w[
+    README.md
+    CHANGELOG.md
+    LICENSE
+    CONTRIBUTING.md
+    CODE_OF_CONDUCT.md
+    SECURITY.md
+    docs/host-integration.md
+  ]
   spec.files = spec.extra_rdoc_files +
+    %w[GOVERNANCE.md story_player.gemspec] +
     spec.executables.map { |name| File.join(spec.bindir, name) } +
     Dir.glob(["lib/**/*.rb", "lib/story_player/assets/*.{css,html,js}"], base: __dir__)
 

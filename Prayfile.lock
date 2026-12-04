@@ -421,10 +421,10 @@ id = "ae5d334a"
 target = "AGENTS.md"
 open_line = 8
 close_line = 17
-ideal_checksum = "sha256:e05a02b78953884591a600b8f1c457264e007195fd4534ac354e60e8a3729701"
+ideal_checksum = "sha256:5538dfbd1158f995297f2be9cee51e48e8b0943fb669d6363c11b274285df98d"
 package = "local"
 export = ".agents/project.md"
-source_checksum = "sha256:3904b8da87eb6b84645ad36cbb1bdd18f20d589b5eb2ad020ececf2dfc2087b9"
+source_checksum = "sha256:82b90f38668c5c2d8c8f9350f073d29d5fe9a261e1bf0b11395fbbc9146c3cb1"
 silenced = false
 
 [[managed_span]]
