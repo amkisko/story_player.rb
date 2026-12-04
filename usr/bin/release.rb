@@ -21,9 +21,16 @@ def execute_command(command)
   end
 end
 
+def appraisal_for_ruby(ruby_version = RUBY_VERSION)
+  "ruby#{ruby_version.split(".").values_at(0, 1).join}"
+end
+
 root_dir = File.expand_path("../..", __dir__)
 ruby = RbConfig.ruby
 version = StoryPlayer::VERSION
+appraisal = appraisal_for_ruby
+abort "No Appraisal gemfile for Ruby #{RUBY_VERSION} (expected one of #{APPRAISAL_GEMFILES.join(", ")})" unless APPRAISAL_GEMFILES.include?(appraisal)
+gemfile_path = "gemfiles/#{appraisal}.gemfile"
 
 # rubocop:disable ThreadSafety/DirChdir -- release script must run from repo root regardless of caller cwd
 Dir.chdir(root_dir) do
@@ -31,20 +38,20 @@ Dir.chdir(root_dir) do
 
   execute_command("bundle install")
   execute_command("bundle exec appraisal generate")
-  execute_command("bundle exec appraisal install")
+  # Appraisal gemfiles pin distinct MRI lines; install only the one for this interpreter.
+  # The CI matrix covers the other Rubies before cut.
+  execute_command("BUNDLE_GEMFILE=#{gemfile_path} bundle install")
   execute_command("make browser-install")
   execute_command("bundle exec rubocop -a 2>&1 | tee tmp/rubocop.log")
   execute_command("#{ruby} usr/scripts/check-package.rb 2>&1 | tee tmp/package.log")
   execute_command("make audit 2>&1 | tee tmp/audit.log")
 
-  APPRAISAL_GEMFILES.each do |gemfile|
-    execute_command(
-      "BUNDLE_GEMFILE=gemfiles/#{gemfile}.gemfile bash -c '" \
-      "if bundle info polyrun >/dev/null 2>&1; then " \
-      "bundle exec polyrun parallel-rspec --merge-failures; " \
-      "else bundle exec rspec spec; fi' 2>&1 | tee tmp/rspec-#{gemfile}.log"
-    )
-  end
+  execute_command(
+    "BUNDLE_GEMFILE=#{gemfile_path} bash -c '" \
+    "if bundle info polyrun >/dev/null 2>&1; then " \
+    "bundle exec polyrun parallel-rspec --merge-failures; " \
+    "else bundle exec rspec spec; fi' 2>&1 | tee tmp/rspec-#{appraisal}.log"
+  )
 
   puts "Tests passed. Checking git status..."
 
