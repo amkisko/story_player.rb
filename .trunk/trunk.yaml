@@ -50,6 +50,10 @@ lint:
         - .agents/**
         - usr/**
         - benchmark/**
+    - linters: [biome, stylelint]
+      paths:
+        # Compact shipped player CSS; no stylelint config and not Biome-formatted source.
+        - lib/story_player/assets/**
     - linters: [markdownlint]
       paths:
         - AGENTS.md

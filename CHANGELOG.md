@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep playlist review controls inside the player pane on short viewports.
+
 ## 0.1.0 (2026-12-04)
 
 - Extract Story Player as a standalone Ruby gem with the `story-player` command for live playback, playlists, recording, and history.

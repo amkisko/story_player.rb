@@ -29,6 +29,7 @@
   pointer-events: auto;
 }
 .pane { padding: 6px 8px; max-height: 48vh; overflow: auto; }
+.pane.reviewing { max-height: min(85vh, calc(100vh - 16px)); }
 .heading, .controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .position { display: block; }
@@ -59,5 +60,6 @@ button:disabled, select:disabled { opacity: .54; cursor: default; }
 }
 .outcome[data-outcome="passed"] { color: light-dark(#126237, #8de4ab); }
 .outcome[data-outcome="failed"] { color: light-dark(#a91e2d, #ffb0b8); }
-.playlist { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 6px; }
+.playlist { margin: 0; min-width: 0; padding: 4px 6px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.playlist legend { padding: 0 4px; }
 .playlist select { max-width: 100%; }
