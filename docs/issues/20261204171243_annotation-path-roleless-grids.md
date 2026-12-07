@@ -23,7 +23,7 @@ Andrei Makarov
 
 ## Next
 
-- Review the working tree, then cut a patch release after maintainer approval.
+- Source cut for `0.1.2` is prepared. Deliver with `make release` after that cut is committed. See `docs/changelogs/20261207091524_prepare-0-1-2-annotation-paths.md`.
 - Host apps may still add cell `data-testid` or ARIA names when operators need stable pins across reload without position keys.
 - Same-origin iframe injection remains out of scope until a dedicated bridge design exists.
 

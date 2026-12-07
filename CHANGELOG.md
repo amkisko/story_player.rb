@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 0.1.2 (2026-12-07)
 
 - Name compact role-less grid cells and cell roles in annotation accessibility paths.
 - Resolve annotation targets through composed path, open shadow trees, and slotted content; leave nested iframe clicks unselected.

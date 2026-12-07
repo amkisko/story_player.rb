@@ -21,7 +21,7 @@ Andrei Makarov
 
 ## Next
 
-- Patch release after review.
+- Source cut for `0.1.2` is prepared in `docs/changelogs/20261207091524_prepare-0-1-2-annotation-paths.md`. Deliver remains `make release`.
 
 ## Source
 
