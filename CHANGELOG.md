@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased
+
+- Name compact role-less grid cells and cell roles in annotation accessibility paths.
+- Resolve annotation targets through composed path, open shadow trees, and slotted content; leave nested iframe clicks unselected.
+
 ## 0.1.1 (2026-12-04)
 
 - Keep playlist review controls inside the player pane on short viewports.

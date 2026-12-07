@@ -134,12 +134,77 @@ RSpec.describe StoryPlayer::Annotations do
     end
   end
 
+  it "names role-less grid cells and gridcell roles from compact visible text", :aggregate_failures do
+    page = resources.fetch(:page)
+    resources[:markup] = <<~HTML
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>
+        .bp5-table-cell { width: 120px; height: 30px; overflow: hidden; }
+        .bp5-table-truncated-text { white-space: nowrap; }
+      </style>
+      <div id="root" data-reactroot="1">
+        <main>
+          <div class="bp5-table-container" role="presentation">
+            <div class="bp5-table">
+              <div class="bp5-table-quadrant-scroll-container">
+                <div class="bp5-table-body-cells">
+                  <div class="bp5-table-cell bp5-table-truncated-cell" title="fixture-a">
+                    <div class="bp5-table-truncated-text-wrapper">
+                      <div class="bp5-table-truncated-text">fixture-a</div>
+                    </div>
+                  </div>
+                  <div class="bp5-table-cell bp5-table-truncated-cell" title="fixture-b">
+                    <div class="bp5-table-truncated-text-wrapper">
+                      <div class="bp5-table-truncated-text">fixture-b</div>
+                    </div>
+                  </div>
+                  <div class="bp5-table-cell" role="gridcell">
+                    <div class="bp5-table-truncated-text-wrapper">
+                      <div class="bp5-table-truncated-text">fixture-c</div>
+                    </div>
+                  </div>
+                  <div class="bp5-table-cell">
+                    <label class="bp5-control bp5-checkbox">
+                      <input type="checkbox" aria-label="Select item 1">
+                      <span class="bp5-control-indicator"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    HTML
+    page.reload
+
+    StoryPlayer.with_annotations(page:, title: "Review", notes_root: resources.fetch(:directory)) do
+      dialog = pick(page, page.locator(".bp5-table-truncated-text", hasText: "fixture-a"))
+      dialog.get_by_text('main › generic "fixture-a"', exact: true).wait_for(state: "visible")
+
+      repick(dialog, page.locator(".bp5-table-truncated-text", hasText: "fixture-b"))
+      dialog.get_by_text('main › generic "fixture-b"', exact: true).wait_for(state: "visible")
+
+      repick(dialog, page.locator(".bp5-table-truncated-text", hasText: "fixture-c"))
+      dialog.get_by_text('main › gridcell "fixture-c"', exact: true).wait_for(state: "visible")
+
+      repick(dialog, page.get_by_role("checkbox", name: "Select item 1"))
+      dialog.get_by_text('main › checkbox "Select item 1"', exact: true).wait_for(state: "visible")
+    end
+  end
+
   def pick(page, target, keyboard: false)
     page.get_by_role("button", name: "Annotations", exact: true).click
     dialog = page.get_by_role("dialog", name: "Annotations")
     dialog.get_by_role("button", name: "Select element").click
     keyboard ? target.press("Enter") : target.click
     dialog
+  end
+
+  def repick(dialog, target)
+    dialog.get_by_role("button", name: "Clear selection").click
+    dialog.get_by_role("button", name: "Select element").click
+    target.click
   end
 
   def save(dialog, comment)
